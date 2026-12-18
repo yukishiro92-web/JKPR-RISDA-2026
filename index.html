@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1d38">
+<title>Dashboard Eksekutif JKPR RISDA Bil. 3/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--panel:#fff;--panel2:#f7f9fc;--ink:#142541;--muted:#71809a;--line:#e3e9f2;--navy:#0b1d38;--navy2:#15345d;--gold:#d9ad4b;--gold2:#f3dfaa;--green:#138568;--greenbg:#e4f5ef;--blue:#356bd1;--bluebg:#eaf0ff;--amber:#b7791f;--amberbg:#fff4dd;--red:#c34b5b;--redbg:#ffedf0;--shadow:0 12px 34px rgba(18,37,65,.07);--radius:18px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#081426;--panel:#101f35;--panel2:#162741;--ink:#edf3fc;--muted:#9aabc4;--line:#263a57;--navy:#07152a;--navy2:#122c50;--gold:#e2bb65;--gold2:#46391d;--greenbg:#12392f;--bluebg:#192d55;--amberbg:#3c3018;--redbg:#40232c;--shadow:0 12px 34px rgba(0,0,0,.2)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
+button,input,select{font:inherit}.app{min-height:100vh;display:flex}
+.sidebar{width:264px;flex:0 0 264px;background:linear-gradient(180deg,#0b1d38,#102b50 78%,#0b1d38);color:#fff;padding:24px 16px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh;z-index:10}
+.brand{display:flex;align-items:center;gap:12px;padding:3px 8px 23px;border-bottom:1px solid #ffffff20}.brandmark{height:46px;width:46px;border-radius:15px;background:linear-gradient(145deg,#f2d88f,#c18b24);display:grid;place-items:center;color:#102747;font-size:22px;font-weight:800;box-shadow:0 7px 20px #0003}.brand strong{display:block;font-size:15px;letter-spacing:.04em}.brand small{color:#e6c979;font-size:11px}
+.navlabel{font-size:10px;color:#8fa4c3;letter-spacing:.16em;font-weight:800;margin:24px 10px 9px;text-transform:uppercase}
+nav{display:grid;gap:5px}nav button{border:0;background:transparent;color:#b8c8df;text-align:left;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:11px;cursor:pointer;font-weight:650;font-size:12.5px;transition:.2s}nav button .navicon{width:25px;height:25px;border-radius:8px;background:#ffffff12;display:grid;place-items:center;font-size:13px}nav button:hover{background:#ffffff12;color:#fff}nav button.active{background:linear-gradient(90deg,#ffffff20,#ffffff0d);color:#fff;box-shadow:inset 3px 0 var(--gold)}nav button.active .navicon{background:#d9ad4b;color:#102747}
+.sidefoot{margin-top:auto;padding:15px 13px;border:1px solid #ffffff20;background:#ffffff0b;border-radius:14px;color:#b9c9df;font-size:11px}.sidefoot strong{display:block;color:#fff;font-size:12px;margin-bottom:4px}
+.main{min-width:0;flex:1}.topbar{height:82px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 32px;gap:15px;position:sticky;top:0;z-index:8}.top-title h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.03em}.top-title p{font-size:11px;color:var(--muted);margin:3px 0 0}.top-actions{margin-left:auto;display:flex;gap:8px}.action{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:11px;font-weight:750;cursor:pointer}.action:hover{border-color:var(--gold);transform:translateY(-1px)}.menu{display:none}
+.content{max-width:1600px;margin:auto;padding:27px 32px 46px}.tab{display:none;animation:fade .25s ease}.tab.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 19px}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800}.pagehead h2{margin:4px 0 3px;font-size:23px;letter-spacing:-.045em}.pagehead p{margin:0;color:var(--muted);font-size:12px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:28px 30px;background:radial-gradient(circle at 92% 15%,#ffffff20 0 2px,transparent 3px),linear-gradient(120deg,#0b1d38,#173b68 70%,#1b4778);color:white;display:grid;grid-template-columns:170px 1fr;gap:30px;align-items:center;box-shadow:0 18px 40px #0b1d3826}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #e6c97935;border-radius:50%;right:-95px;bottom:-170px;box-shadow:0 0 0 25px #e6c9790a,0 0 0 55px #e6c97908}.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--p),#ffffff20 0);position:relative}.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#102b50}.ringinner{z-index:1;text-align:center}.ring strong{font-size:27px;display:block;line-height:1.2}.ring small{font-size:10px;color:#f0d58d;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero h3{font-size:21px;margin:0 0 7px;letter-spacing:-.035em}.hero p{color:#c8d6e9;margin:0 0 17px;font-size:12px;max-width:650px}.dist{height:10px;max-width:560px;border-radius:20px;overflow:hidden;display:flex;background:#ffffff20}.dist span{height:100%}.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;color:#d5e0f0;font-size:11px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.legend b{color:#fff}
+.grid{display:grid;gap:16px;margin-top:17px}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}.card h3{font-size:13px;margin:0;font-weight:800;letter-spacing:-.015em}.sub{font-size:10.5px;color:var(--muted);margin:4px 0 14px}.kpi{position:relative;overflow:hidden;border-top:3px solid var(--accent,var(--gold))}.kpi:after{content:"";position:absolute;width:75px;height:75px;border-radius:50%;background:var(--accent,var(--gold));opacity:.06;right:-23px;bottom:-32px}.kpi small{color:var(--muted);font-size:10.5px;font-weight:750}.kpi h4{font-size:26px;letter-spacing:-.05em;margin:7px 0 3px;font-weight:800}.kpi p{font-size:10.5px;font-weight:700;margin:0}.chart{height:245px;position:relative}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted);font-size:9.5px;font-weight:700}.stat b{display:block;font-size:18px;letter-spacing:-.04em;margin:3px 0}.stat span{font-size:9px;color:var(--muted)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0 12px}.toolbar input,.toolbar select{background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:10px;font-size:11px;min-width:170px;outline:none}.toolbar input:focus,.toolbar select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d9ad4b20}
+.tablewrap{overflow:auto;max-height:530px;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;font-size:10.5px;white-space:nowrap}th{position:sticky;top:0;background:#102b50;color:#fff;text-align:left;padding:11px 12px;font-size:9.5px;letter-spacing:.04em;z-index:1}td{padding:10px 12px;border-top:1px solid var(--line)}tbody tr:hover{background:var(--panel2)}.center{text-align:center;font-variant-numeric:tabular-nums}.right{text-align:right;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.zero{opacity:.45}.nonzero{color:var(--red);font-weight:800}.pill{display:inline-flex;align-items:center;padding:4px 9px;border-radius:30px;font-size:9.5px;font-weight:800}.ok{background:var(--greenbg);color:var(--green)}.info{background:var(--bluebg);color:var(--blue)}.warn{background:var(--amberbg);color:var(--amber)}.bad{background:var(--redbg);color:var(--red)}.bar{display:inline-block;width:56px;height:5px;border-radius:9px;background:var(--line);vertical-align:middle;margin-right:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green);border-radius:9px}.note{font-size:10px;color:var(--muted);margin:12px 0 0}.rowitem{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 14px;border:1px solid var(--line);background:var(--panel2);border-radius:12px;margin-top:9px;font-size:11px;font-weight:650}.empty{text-align:center;color:var(--muted);padding:22px}
+@media(max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:23px}}
+@media(max-width:780px){.sidebar{position:fixed;left:0;top:0;transform:translateX(-105%);transition:.25s;width:275px;height:100dvh;min-height:0}.sidebar.open{transform:translateX(0);box-shadow:20px 0 50px #0004}.menu{display:block}.topbar{height:70px;padding:0 15px}.top-title h1{font-size:13px}.top-title p{display:none}.top-actions .print{display:none}.content{padding:17px 13px 32px}.hero{grid-template-columns:1fr;padding:21px;gap:18px}.ring{width:125px;height:125px}.ring:before{inset:8px}.hero h3{font-size:18px}.g4,.g3,.g2{grid-template-columns:1fr}.pagehead h2{font-size:20px}.rowitem{align-items:flex-start;flex-direction:column;gap:7px}}
+@media print{.sidebar,.topbar,.toolbar{display:none!important}.main{width:100%}.content{padding:0}.tab{display:block!important;break-after:page}.card,.hero{box-shadow:none;break-inside:avoid}.tablewrap{max-height:none;overflow:visible}th{position:static}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark">R</div><div><strong>JKPR RISDA</strong><small>Bilangan 3 Tahun 2026</small></div></div>
+ <div class="navlabel">Menu utama</div>
+ <nav id="nav">
+  <button class="active" data-tab="ringkasan"><span class="navicon">⌂</span>Ringkasan eksekutif</button>
+  <button data-tab="inspektorat"><span class="navicon">★</span>Inspektorat & star rating</button>
+  <button data-tab="rekod"><span class="navicon">▤</span>Rekod & pelupusan</button>
+  <button data-tab="peribadi"><span class="navicon">◈</span>Keselamatan peribadi</button>
+  <button data-tab="bencana"><span class="navicon">＋</span>Bencana & KKP</button>
+ </nav>
+ <div class="sidefoot"><strong>Mesyuarat JKPR</strong>11 Disember 2026 · 11.00 pagi<br>Bilik Mesyuarat Hevea Perdana</div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <button class="action menu" id="menu">☰</button>
+  <div class="top-title"><h1 id="title">Ringkasan eksekutif JKPR Bil. 3/2026</h1><p>Unit Keselamatan dan Pengurusan Rekod · Bahagian Pentadbiran RISDA</p></div>
+  <div class="top-actions"><button class="action" id="theme">◐ Mod gelap</button><button class="action print" onclick="window.print()">↗ Cetak laporan</button></div>
+ </header>
+ <div class="content">
+  <section class="tab active" id="tab-ringkasan">
+   <div class="pagehead"><div><div class="eyebrow">Executive overview · 2026</div><h2>Pemantauan keselamatan & pengurusan rekod</h2><p>Gambaran keseluruhan pencapaian dan pematuhan Pusat Tanggungjawab RISDA.</p></div></div>
+   <div class="hero"><div class="ring" id="ring"><div class="ringinner"><strong id="hPct">0%</strong><small>Cemerlang</small></div></div><div><div class="eyebrow">Prestasi inspektorat</div><h3>Pematuhan inspektorat di 51 Pusat Tanggungjawab</h3><p>146 soalan dinilai. Penarafan bintang dikira daripada penemuan Bahagian C dan E setiap PT.</p><div class="dist" id="dist"></div><div class="legend" id="legend"></div></div></div>
+   <div class="grid g3">
+    <div class="card kpi" style="--accent:var(--gold)"><small>Rekod fizikal · Jan–Okt 2026</small><h4>88,273</h4><p style="color:var(--blue)">+13.5% · Jul–Okt berbanding Mac–Jun</p></div>
+    <div class="card kpi" style="--accent:var(--green)"><small>Akta Rahsia Rasmi 1972</small><h4>100.0%</h4><p style="color:var(--green)">3,796 staf PT · sifar tertunggak</p></div>
+    <div class="card kpi" style="--accent:var(--blue)"><small>Tapisan kasar staf RISDA</small><h4>98.9%</h4><p class="muted">3,732 daripada 3,775 selesai</p></div>
+   </div>
+   <div class="grid g2">
+    <div class="card"><h3>Penemuan inspektorat mengikut bahagian</h3><p class="sub">Jumlah ketidakpatuhan di 51 Pusat Tanggungjawab</p><div class="chart"><canvas id="c1"></canvas></div></div>
+    <div class="card"><h3>Pelaksanaan mesyuarat dan pelantikan</h3><p class="sub">Agenda 6.1 dan 6.2.1 hingga 6.2.5</p><div class="stats">
+     <div class="stat"><small>Mesyuarat JKPR selesai</small><b>69 PT</b><span>1 IP, 13 PRN, 55 PRD/PRJ/PRB</span></div>
+     <div class="stat"><small>Pelupusan rekod selesai</small><b style="color:var(--green)">41 / 88 PT</b><span>3 IP, 10 PRN, 28 Daerah</span></div>
+     <div class="stat"><small>Pegawai Pengelas dan PJKB</small><b>191 orang</b><span>103 Pengelas, 88 PJKB</span></div>
+     <div class="stat"><small>PRJ dan PTRJ dilantik</small><b>195 orang</b><span>89 PRJ, 106 PTRJ</span></div>
+     <div class="stat"><small>Pendaftar Rahsia dan Kecil</small><b>145 orang</b><span>73 PR, 72 PKR</span></div>
+     <div class="stat"><small>PKJ dan PPKJ dilantik</small><b>561 orang</b><span>73 PKJ, 488 PPKJ</span></div>
+    </div></div>
+   </div>
+  </section>
+  <section class="tab" id="tab-inspektorat">
+   <div class="pagehead"><div><div class="eyebrow">Compliance monitoring</div><h2>Inspektorat & star rating</h2><p>Pangkalan data inspektorat dan penarafan pengurusan rekod 2026.</p></div></div>
+   <div class="card"><h3>Senarai pematuhan 51 Pusat Tanggungjawab</h3><p class="sub">Skor pematuhan Bahagian A hingga E dan penarafan pengurusan rekod (C + E)</p>
+    <div class="toolbar"><input id="q" placeholder="⌕  Cari nama PT..." aria-label="Cari nama PT"><select id="f" aria-label="Tapis penarafan"><option value="ALL">Semua penarafan</option><option>Cemerlang</option><option>Baik</option><option>Kurang Memuaskan</option></select></div>
+    <div class="tablewrap"><table><thead><tr><th>Bil</th><th>Pusat Tanggungjawab</th><th class="center">A</th><th class="center">B</th><th class="center">C</th><th class="center">D</th><th class="center">E</th><th class="center">Jumlah TP</th><th>% patuh</th><th>Star rating (C+E)</th></tr></thead><tbody id="pt"></tbody></table></div>
+    <p class="note">TP = tidak patuh. Cemerlang 0–5, Baik 6–10, Kurang Memuaskan 11 ke atas (jumlah penemuan C + E).</p>
+   </div>
+  </section>
+  <section class="tab" id="tab-rekod">
+   <div class="pagehead"><div><div class="eyebrow">Records management</div><h2>Rekod fizikal & pelupusan</h2><p>Statistik rekod fizikal dan status minit rekod bagi tempoh yang dilaporkan.</p></div></div>
+   <div class="grid g2" style="margin-top:0">
+    <div class="card"><h3>Rekod fizikal 2024 dan 2025</h3><p class="sub">Jumlah 227,381 rekod, naik 4.7% pada 2025</p><div class="chart" style="height:300px"><canvas id="c2"></canvas></div></div>
+    <div class="card"><h3>Minit rekod fizikal · Julai–Oktober 2026</h3><p class="sub">Ditawan 37,438 · Belum diminit 1,582</p><div class="tablewrap" style="max-height:330px"><table><thead><tr><th>Negeri / lokasi</th><th class="right">Ditawan</th><th class="right">Belum diminit</th></tr></thead><tbody id="rg"></tbody></table></div></div>
+   </div>
+  </section>
+  <section class="tab" id="tab-peribadi">
+   <div class="pagehead"><div><div class="eyebrow">Personnel security</div><h2>Keselamatan peribadi</h2><p>Status tapisan keselamatan dan pematuhan Akta Rahsia Rasmi 1972.</p></div></div>
+   <div class="grid g3" style="margin-top:0">
+    <div class="card kpi" style="--accent:var(--green)"><small>Tapisan kasar staf RISDA</small><h4>3,732 / 3,775</h4><p style="color:var(--green)">98.9% selesai · 26 dalam proses CGSO</p></div>
+    <div class="card kpi" style="--accent:var(--amber)"><small>Tapisan kasar RSS · pengawal dan kebersihan</small><h4>750 / 771</h4><p style="color:var(--amber)">97.28% selesai · 10 proses, 11 belum mohon</p></div>
+    <div class="card kpi" style="--accent:var(--blue)"><small>Tapisan halus pegawai RISDA</small><h4>185 / 336</h4><p style="color:var(--blue)">55% selesai · 145 proses, 6 belum mohon</p></div>
+   </div>
+   <div class="card" style="margin-top:16px"><h3>Status tapisan keselamatan kasar (e-Vetting) · November 2026</h3><p class="sub">Mengikut Pusat Tanggungjawab</p><div class="tablewrap"><table><thead><tr><th>PT</th><th class="right">Jumlah staf</th><th>Selesai sijil</th><th class="right">Proses CGSO</th><th class="right">Tindakan / KPKK</th></tr></thead><tbody id="vt"></tbody></table></div></div>
+  </section>
+  <section class="tab" id="tab-bencana">
+   <div class="pagehead"><div><div class="eyebrow">Resilience & workplace safety</div><h2>Bencana & keselamatan pekerjaan</h2><p>Pengurusan bantuan banjir serta pelaksanaan program Keselamatan dan Kesihatan Pekerjaan (KKP) 2026.</p></div></div>
+   <div class="grid g3" style="margin-top:0">
+    <div class="card kpi" style="--accent:var(--red)"><small>Kakitangan terjejas banjir 2026</small><h4>3 orang</h4><p class="muted">RISDA Sabah · Mac 2026</p></div>
+    <div class="card kpi" style="--accent:var(--green)"><small>Perbelanjaan tunai (KWR)</small><h4>RM 1,500.00</h4><p class="muted">Peruntukan RM 750,000.00</p></div>
+    <div class="card kpi" style="--accent:var(--blue)"><small>Perbelanjaan kit banjir (KKDW)</small><h4>RM 5,000.00</h4><p class="muted">Peruntukan RM 414,627.00</p></div>
+   </div>
+   <div class="card" style="margin-top:16px"><h3>Program Keselamatan dan Kesihatan Pekerjaan (KKP) 2026</h3><p class="sub">Status pelaksanaan program</p>
+    <div class="rowitem"><span>Kursus First Aid dan Cardiopulmonary Resuscitation (CPR)</span><span class="pill ok">16 Okt 2026</span></div>
+    <div class="rowitem"><span>Pelaksanaan CHRA (semakan Stor Pusat RISDA Selangor)</span><span class="pill info">18 Nov 2026</span></div>
+    <div class="rowitem"><span>Pengedaran Buku Prosedur Tempat Kerja Selamat (SWP)</span><span class="pill warn">Dalam proses</span></div>
+    <div class="rowitem"><span>Kursus Penyelaras KKP (OSH-C): Selangor, P. Pinang, Perlis dan UKPR</span><span class="pill ok">5–7 Okt 2026</span></div>
+   </div>
+  </section>
+ </div>
+</main>
+</div>
+<script>
+const D=[["PKP",0,0,1,0,0],["BDPS",0,0,0,0,0],["BIAD",0,0,0,1,0],["BKB",0,0,0,0,0],["BPSM",0,0,0,0,0],["BP",0,0,1,0,3],["BTEK",0,0,0,2,0],["BTM",0,0,0,0,0],["BKK",1,0,0,0,1],["BPPS",0,0,0,0,0],["BTSP",0,0,0,1,3],["BBIP",0,0,0,0,0],["BPU",0,0,1,0,2],["BPPT",0,0,1,1,0],["BPP",0,0,1,0,0],["BAPK",0,0,0,0,0],["RISTEC",2,0,3,1,6],["IKPK PAHANG",1,0,5,0,0],["IKPK KELANTAN",1,0,5,1,10],["IKPK PERAK",2,0,4,0,0],["PRN JOHOR",1,0,1,0,1],["PRD KLUANG",1,1,6,2,2],["PRD MERSING",3,0,8,1,4],["PRN KEDAH",0,0,0,0,2],["PRD KUALA MUDA/YAN/PENDANG",0,0,1,1,2],["PRD PADANG TERAP",0,0,2,1,3],["PRN KELANTAN",0,3,0,0,3],["PRJ KELANTAN UTARA",3,7,9,0,6],["PRJ KUALA KRAI",2,5,3,0,2],["PRN N. SEMBILAN",0,0,1,0,3],["PRD N. SEMBILAN BARAT",0,0,3,1,4],["PRN PAHANG",0,0,0,0,0],["PRD BERA",0,0,2,0,0],["PRD LIPIS",0,0,1,0,1],["PRN PERAK",0,0,1,0,1],["PRD LARUT MATANG / SELAMA / KERIAN",1,0,5,0,1],["PRD PERAK TENGAH / KINTA",1,1,8,1,2],["PRN SABAH",0,0,1,0,1],["PRD KOTA BELUD",0,2,1,0,0],["PRD SANDAKAN",1,1,3,0,2],["PRN SARAWAK",1,1,0,0,0],["PRB KAPIT",0,4,10,0,1],["PRB LIMBANG",1,2,2,0,1],["PRN SELANGOR",0,0,0,0,2],["PRD HULU SELANGOR",1,2,1,1,0],["PRN TERENGGANU",0,0,0,0,1],["PRD HULU TERENGGANU",0,3,4,1,6],["PRD BESUT",0,1,2,0,5],["PRN PERLIS",1,0,2,0,2],["PRN P. PINANG",0,0,0,0,3],["PRN MELAKA",0,0,0,0,0]].map(r=>{const tp=r[1]+r[2]+r[3]+r[4]+r[5];return{pt:r[0],a:r[1],b:r[2],c:r[3],d:r[4],e:r[5],tp,pct:100-tp/146*100}});
+const RG=[["IBU PEJABAT RISDA",12487,1202],["PAHANG",3709,0],["PERAK",2754,0],["SARAWAK",2751,0],["TERENGGANU",2594,0],["SABAH",2479,0],["KELANTAN",2369,23],["JOHOR",2095,357],["KEDAH",1953,0],["NEGERI SEMBILAN",1330,0],["SELANGOR",1086,0],["MELAKA",672,0],["PULAU PINANG",623,0],["PERLIS",536,0]];
+const VT=[["IBU PEJABAT",673,656,10,2],["PAHANG",411,407,4,0],["KEDAH",347,344,2,1],["SARAWAK",335,333,1,0],["KELANTAN",334,332,1,1],["JOHOR",314,311,2,1],["PERAK",286,281,3,0],["SABAH",280,277,1,0],["TERENGGANU",272,271,0,1],["NEGERI SEMBILAN",230,230,0,0],["SELANGOR",81,81,0,0],["MELAKA",61,61,0,0],["PUSAT LATIHAN",47,46,0,0],["PERLIS",45,45,0,0],["PEGAWAI DI KRH",30,29,1,0],["PULAU PINANG",29,28,1,0]];
+const $=id=>document.getElementById(id);
+const rating=d=>{let s=d.c+d.e;return s<=5?["Cemerlang","ok"]:s<=10?["Baik","info"]:["Kurang Memuaskan","bad"]};
+const cell=v=>`<td class="center ${v?'nonzero':'zero'}">${v}</td>`;
+function renderPT(){let q=$('q').value.toLowerCase(),f=$('f').value;let rows=D.filter(d=>d.pt.toLowerCase().includes(q)&&(f==='ALL'||rating(d)[0]===f));$('pt').innerHTML=rows.map((d,i)=>{let r=rating(d);return `<tr><td class="muted">${i+1}</td><td><b>${d.pt}</b></td>${cell(d.a)}${cell(d.b)}${cell(d.c)}${cell(d.d)}${cell(d.e)}<td class="center"><b>${d.tp}</b></td><td><span class="bar"><i style="width:${d.pct}%;${d.pct<95?'background:var(--amber)':''}"></i></span>${d.pct.toFixed(1)}%</td><td><span class="pill ${r[1]}">${r[0]} (${d.c+d.e})</span></td></tr>`}).join('')||'<tr><td colspan="10" class="empty">Tiada PT sepadan dengan carian ini.</td></tr>'}
+$('rg').innerHTML=RG.map(r=>`<tr><td><b>${r[0]}</b></td><td class="right">${r[1].toLocaleString('en-MY')}</td><td class="right" style="color:${r[2]?'var(--red)':'var(--green)'};font-weight:800">${r[2].toLocaleString('en-MY')}</td></tr>`).join('');
+$('vt').innerHTML=VT.map(v=>`<tr><td><b>${v[0]}</b></td><td class="right">${v[1]}</td><td><span class="bar"><i style="width:${v[2]/v[1]*100}%"></i></span>${v[2]}</td><td class="right" style="color:var(--amber)">${v[3]}</td><td class="right ${v[4]?'nonzero':'zero'}">${v[4]}</td></tr>`).join('');
+const counts={Cemerlang:0,Baik:0,'Kurang Memuaskan':0};D.forEach(d=>counts[rating(d)[0]]++);const colors={Cemerlang:'#d9ad4b',Baik:'#6d9ce9','Kurang Memuaskan':'#e87988'};let pct=counts.Cemerlang/D.length*100;$('hPct').textContent=pct.toFixed(1)+'%';$('ring').style.setProperty('--p',pct+'%');$('dist').innerHTML=Object.keys(counts).map(k=>`<span style="width:${counts[k]/D.length*100}%;background:${colors[k]}"></span>`).join('');$('legend').innerHTML=Object.keys(counts).map(k=>`<span><i class="dot" style="background:${colors[k]}"></i><b>${counts[k]}</b> PT ${k}</span>`).join('');
+$('q').addEventListener('input',renderPT);$('f').addEventListener('change',renderPT);renderPT();
+const titles={ringkasan:'Ringkasan eksekutif JKPR Bil. 3/2026',inspektorat:'Inspektorat & star rating',rekod:'Rekod fizikal & pelupusan rekod',peribadi:'Keselamatan peribadi',bencana:'Pengurusan bencana & KKP 2026'};
+function go(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id==='tab-'+id));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));$('title').textContent=titles[id];$('sidebar').classList.remove('open');if(id==='rekod'&&!window.c2)makeC2();history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));$('menu').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+$('theme').addEventListener('click',()=>{let r=document.documentElement;let dark=r.dataset.theme!=='dark';r.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'☀ Mod cerah':'◐ Mod gelap';});
+Chart.defaults.font.family="'Plus Jakarta Sans',sans-serif";Chart.defaults.color='#8290a7';Chart.defaults.plugins.legend.display=false;
+new Chart($('c1'),{type:'bar',data:{labels:['A Pengurusan','B Fizikal','C Dokumen','D Peribadi','E Rekod'],datasets:[{data:[24,33,99,16,86],backgroundColor:['#23436d','#477bd1','#d9ad4b','#269777','#cf6675'],borderRadius:7,maxBarThickness:42}]},options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{backgroundColor:'#0b1d38',padding:11}},scales:{y:{beginAtZero:true,grid:{color:'rgba(130,144,167,.16)'},ticks:{font:{size:10}}},x:{grid:{display:false},ticks:{font:{size:9}}}}}});
+function makeC2(){window.c2=new Chart($('c2'),{type:'bar',data:{labels:['2024','2025'],datasets:[{data:[111085,116296],backgroundColor:['#24466f','#d9ad4b'],borderRadius:9,maxBarThickness:76}]},options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{backgroundColor:'#0b1d38',padding:11}},scales:{y:{beginAtZero:true,grid:{color:'rgba(130,144,167,.16)'},ticks:{callback:v=>v.toLocaleString('en-MY')}},x:{grid:{display:false}}}}})}
+let initial=location.hash.slice(1);if(titles[initial])go(initial);
+</script>
+</body>
+</html>
